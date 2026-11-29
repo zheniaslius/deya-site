@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The github.io copy of the site sends visitors (and search engines) to the main domain. -->
+<script>
+  if (/\.github\.io$/.test(location.hostname)) {
+    location.replace('https://getdeya.space' + location.pathname.replace(/^\/deya-site/, '') + location.search + location.hash);
+  }
+</script>
 <!-- Google Analytics 4. -->
 <script>
   window.GA_ID = 'G-M6MLVTG909';
@@ -17,8 +23,8 @@
     gtag('config', GA_ID);
   }
 </script>
-<title>Дея — навігація без GPS: офлайн-навігатор при глушінні GPS</title>
-<meta name="description" content="Дея — безкоштовний офлайн-навігатор для Android. Тримає вас на карті, коли GPS глушать або підмінюють: працює на датчиках руху, задній камері й карті OpenStreetMap.">
+<title>Дея — навігатор без GPS: працює при глушінні й підміні GPS</title>
+<meta name="description" content="Дея — безкоштовний офлайн-навігатор для Android в Україні. Тримає вас на карті, коли GPS глушать або підмінюють: працює на датчиках руху, задній камері й карті OpenStreetMap.">
 <link rel="canonical" href="https://getdeya.space/">
 <link rel="alternate" hreflang="uk" href="https://getdeya.space/">
 <link rel="alternate" hreflang="en" href="https://getdeya.space/en/">
@@ -30,9 +36,11 @@
 <meta property="og:url" content="https://getdeya.space/">
 <meta property="og:title" content="Дея — навігація без GPS, коли його глушать">
 <meta property="og:description" content="Безкоштовний офлайн-навігатор для Android: тримає вас на карті, коли GPS глушать або підмінюють. Без реклами й аналітики в застосунку.">
-<meta property="og:image" content="https://getdeya.space/img/icon.png">
-<meta property="og:image:alt" content="Значок Деї: біла вівця на синьому">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://getdeya.space/img/og-uk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дея: навігатор, що веде далі, навіть коли GPS бреше">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07090D">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +67,12 @@
    "operatingSystem": "Android 8.0+",
    "inLanguage": "uk",
    "url": "https://getdeya.space/",
-   "image": "https://getdeya.space/img/icon.png",
+   "image": "https://getdeya.space/img/og-uk.jpg",
+   "screenshot": [
+    "https://getdeya.space/img/uk-app-map.webp",
+    "https://getdeya.space/img/uk-app-fake-gps.webp",
+    "https://getdeya.space/img/uk-app-nav-night.webp"
+   ],
    "downloadUrl": "https://github.com/zheniaslius/deya-site/releases/latest/download/deya.apk",
    "installUrl": "https://play.google.com/store/apps/details?id=com.yourname.deya",
    "offers": {
@@ -93,6 +106,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Смартфон на Android 8.0 або новішому, з задньою камерою, гіроскопом і акселерометром. Майже всі сучасні телефони мають їх."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чому телефон показує, що я в аеропорту чи в іншій країні?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Це підміна GPS (спуфінг): поруч транслюють фальшивий супутниковий сигнал, і телефон йому вірить. Звичайні навігатори йдуть за ним. Дея помічає неможливий стрибок, ігнорує фальшиву позицію й веде вас далі за датчиками, камерою й картою."
      }
     },
     {
@@ -382,6 +403,10 @@
       <details>
         <summary>Який телефон підійде?</summary>
         <p>Смартфон на Android 8.0 або новішому, з задньою камерою, гіроскопом і акселерометром. Майже всі сучасні телефони мають їх.</p>
+      </details>
+      <details>
+        <summary>Чому телефон показує, що я в аеропорту чи в іншій країні?</summary>
+        <p>Це підміна GPS (спуфінг): поруч транслюють фальшивий супутниковий сигнал, і телефон йому вірить. Звичайні навігатори йдуть за ним. Дея помічає неможливий стрибок, ігнорує фальшиву позицію й веде вас далі за датчиками, камерою й картою.</p>
       </details>
       <details>
         <summary>Наскільки точно без GPS?</summary>

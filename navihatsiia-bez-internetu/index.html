@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The github.io copy of the site sends visitors (and search engines) to the main domain. -->
+<script>
+  if (/\.github\.io$/.test(location.hostname)) {
+    location.replace('https://getdeya.space' + location.pathname.replace(/^\/deya-site/, '') + location.search + location.hash);
+  }
+</script>
 <!-- Google Analytics 4. -->
 <script>
   window.GA_ID = 'G-M6MLVTG909';
@@ -30,8 +36,11 @@
 <meta property="og:url" content="https://getdeya.space/navihatsiia-bez-internetu/">
 <meta property="og:title" content="Навігація без інтернету: як не загубитися, коли зник зв’язок">
 <meta property="og:description" content="Чи працює GPS без інтернету, як підготувати телефон до офлайн-навігації і що робити, коли немає ні зв’язку, ні GPS. Поради для водіїв в Україні.">
-<meta property="og:image" content="https://getdeya.space/img/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://getdeya.space/img/og-uk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дея: навігатор, що веде далі, навіть коли GPS бреше">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -44,7 +53,7 @@
    "datePublished": "2026-11-05",
    "dateModified": "2026-11-05",
    "mainEntityOfPage": "https://getdeya.space/navihatsiia-bez-internetu/",
-   "image": "https://getdeya.space/img/icon.png",
+   "image": "https://getdeya.space/img/og-uk.jpg",
    "author": {
     "@type": "Organization",
     "name": "Дея",
