@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The github.io copy of the site sends visitors (and search engines) to the main domain. -->
+<script>
+  if (/\.github\.io$/.test(location.hostname)) {
+    location.replace('https://getdeya.space' + location.pathname.replace(/^\/deya-site/, '') + location.search + location.hash);
+  }
+</script>
 <!-- Google Analytics 4. -->
 <script>
   window.GA_ID = 'G-M6MLVTG909';
